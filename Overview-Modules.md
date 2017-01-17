@@ -26,7 +26,7 @@ Furthermore, the tool produces a consensus call file (CCF) giving detailed infor
 call.
 #### Usage
     java -jar TOPAS.jar GenConS
-Does invoke the **GenConS** module. It prints:
+Invokes the **GenConS** module. It prints:
 
     TOPAS - TOolkit for Processing and Annotation of Sequence data
     No input SNP vcf file specified. Use '-snps snps.vcf'.
