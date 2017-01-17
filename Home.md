@@ -25,3 +25,27 @@ The resulting consensus sequence is written in FASTA format.
 Furthermore, the tool produces a consensus call file (CCF) giving detailed information of each consensus
 call.
 #### Example Usage
+    java -jar TOPAS.jar GenConS
+Does invoke the **GenConS** module. It prints:
+
+    TOPAS - TOolkit for Processing and Annotation of Sequence data
+    No input SNP vcf file specified. Use '-snps snps.vcf'.
+    Please specify the output file using '-o output.fna'.
+    Please specify the reference fasta file using '-ref ref.fasta'.
+These are all the required parameters. For an overview of all possible parameters enter
+
+    java -jar TOPAS.jar GenConS -?
+Overview:
+
+    -snps                   <snp.vcf>           [REQUIRED] input snps.vcf file
+    -o                      <output file>       [REQUIRED] the output path of the consensus fasta file
+    -ref                    <ref.fasta>         [REQUIRED] the reference fasta file
+    -indels                 <indels.vcf>        [OPTIONAL] input indels.vcf file
+    -fai                    <reference.fna.fai> [OPTIONAL] The path to the fasta index of the reference genome.
+    -consensus_ratio        <double>            [OPTIONAL] The minimum percentage of reads of a base in relation to all other bases, so that this base is called for the consensus sequence. DEFAULT: 0.75.
+    -major_allele_coverage  <integer>           [OPTIONAL] The minimum number of reads that are required declaring a base as a part of the consensus sequence. DEFAULT: 5.
+    -total_coverage         <integer>           [OPTIONAL] The minimum total number of reads that are required making a consensus call of bases in the vcf file. DEFAULT: Not Set.
+    -punishment_ratio       <double>            [OPTIONAL] The ratio which the coverage of a base exchange from C/G to T/A is multiplied with. DEFAULT: 0.8.
+    -name                   <string>            [OPTIONAL] A name (e.g. of sample) appearing in all FASTA headers.
+    -suppress_warn                              [OPTIONAL] If this option is set, all warnings are suppressed.
+    -vcf_out                <out.vcf>           [OPTIONAL] Additional output in vcf format.
