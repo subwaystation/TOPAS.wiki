@@ -3,7 +3,7 @@ Welcome to the TOPAS wiki!
 # VCF Processing Modules
 ## GenConS
 GenConS reads a FASTA reference and a
-corresponding GATK Unified Genotyper VCF file of which a consensus sequence is created. Before calling
+corresponding GATK Unified Genotyper VCF file **(one sample!)** of which a consensus sequence is created. Before calling
 a consensus base it is analysed whether the position has a C at the reference and a T as a variant or a G at the
 reference and an A as a variant determining if an aDNA miscoding pattern is present, or not. In the first case,
 the coverage of the miscoding base (T or A) is multiplied by a punishment ratio of default value 0.8 in order
@@ -24,7 +24,7 @@ spanning positions become ‘N’.
 The resulting consensus sequence is written in FASTA format.
 Furthermore, the tool produces a consensus call file (CCF) giving detailed information of each consensus
 call.
-#### Example Usage
+#### Usage
     java -jar TOPAS.jar GenConS
 Does invoke the **GenConS** module. It prints:
 
@@ -49,3 +49,8 @@ Overview:
     -name                   <string>            [OPTIONAL] A name (e.g. of sample) appearing in all FASTA headers.
     -suppress_warn                              [OPTIONAL] If this option is set, all warnings are suppressed.
     -vcf_out                <out.vcf>           [OPTIONAL] Additional output in vcf format.
+
+#### Example
+    java -jar TOPAS.jar GenConS -snps mummy_300BC_8239_mt_snps.vcf -ref mt_human.fa -consensus_ratio 0.66 -punishment_ratio 0.75
+
+Here want to generate a consensus sequence from a mummy mitochondrion using SNPs only. We also enter the corresponding reference FASTA file. Furthermore, we enter a consensus ratio of 0.66. This means that the major allele is called if its coverage fraction reaches at least 66% of the total coverage observed at the current position. Furthermore, we punish positions' coverages having the classical punishment pattern with a value of 0.75.
